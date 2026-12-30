@@ -1,4 +1,6 @@
 ![](data/pics/kdenlive-logo.png)
+### Note:
+This fork of kdenlive is for keeping track of my work on the software. To check out the work change the branches this one will stay original easier to keep track for me.
 
 # Kdenlive
 
