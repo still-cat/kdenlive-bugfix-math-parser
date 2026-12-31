@@ -860,7 +860,7 @@ int VideoWidget::reconfigure()
         }
         m_consumer->set("channel_layout", "auto");
         if (KdenliveSettings::previewScaling() > 1) {
-            m_consumer->set("scale", 1.0 / KdenliveSettings::previewScaling());
+            m_consumer->set("scale", KdenliveSettings::previewScaling() / 100);   // Reminder To Remove This Comment
         }
         // C & D
         if (m_glslManager) {
@@ -1442,28 +1442,21 @@ void VideoWidget::setConsumerProperty(const QString &name, const QString &value)
     }
 }
 
-bool VideoWidget::updateScaling()
+bool VideoWidget::updateScaling() // Reminder To Remove This Comment
 {
     int previewHeight = pCore->getCurrentFrameSize().height();
-    switch (KdenliveSettings::previewScaling()) {
-    case 1:
-        previewHeight = qMin(previewHeight, 1080);
-        break;
-    case 2:
-        previewHeight = qMin(previewHeight, 720);
-        break;
-    case 4:
-        previewHeight = qMin(previewHeight, 540);
-        break;
-    case 8:
-        previewHeight = qMin(previewHeight, 360);
-        break;
-    case 16:
-        previewHeight = qMin(previewHeight, 270);
-        break;
-    default:
-        break;
+    int value = KdenliveSettings::previewScaling();
+
+    if (value > 0) {
+        int minPercentage = 100;
+
+        if (previewHeight >= 270) {
+            minPercentage = (270 * 100 + previewHeight - 1) / previewHeight;
+        }
+        value = qMax(value, minPercentage);
+        previewHeight = (previewHeight * value) / 100;
     }
+
     int pWidth = int(previewHeight * pCore->getCurrentDar() / pCore->getCurrentSar());
     if (pWidth % 2 > 0) {
         pWidth++;

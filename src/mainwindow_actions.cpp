@@ -718,7 +718,8 @@ void MainWindow::setupActions()
         overlayClipJobs->setEnabled(toggled);
     });
 
-    // Monitor resolution scaling
+    // Monitor resolution scaling  
+    // Reminder To Remove This Comment
     KActionCategory *resolutionActionCategory = new KActionCategory(i18n("Preview Resolution"), actionCollection());
     m_scaleGroup = new QActionGroup(this);
     m_scaleGroup->setExclusive(true);
@@ -730,23 +731,23 @@ void MainWindow::setupActions()
     QAction *scale_1 = new QAction(i18n("1080p"), m_scaleGroup);
     addAction(QStringLiteral("scale_1_preview"), scale_1, QKeySequence(), resolutionActionCategory);
     scale_1->setCheckable(true);
-    scale_1->setData(1);
+    scale_1->setData(100);
     QAction *scale_2 = new QAction(i18n("720p"), m_scaleGroup);
     addAction(QStringLiteral("scale_2_preview"), scale_2, QKeySequence(), resolutionActionCategory);
     scale_2->setCheckable(true);
-    scale_2->setData(2);
+    scale_2->setData(50);
     QAction *scale_4 = new QAction(i18n("540p"), m_scaleGroup);
     addAction(QStringLiteral("scale_4_preview"), scale_4, QKeySequence(), resolutionActionCategory);
     scale_4->setCheckable(true);
-    scale_4->setData(4);
+    scale_4->setData(25);
     QAction *scale_8 = new QAction(i18n("360p"), m_scaleGroup);
     addAction(QStringLiteral("scale_8_preview"), scale_8, QKeySequence(), resolutionActionCategory);
     scale_8->setCheckable(true);
-    scale_8->setData(8);
+    scale_8->setData(13);
     QAction *scale_16 = new QAction(i18n("270p"), m_scaleGroup);
     addAction(QStringLiteral("scale_16_preview"), scale_16, QKeySequence(), resolutionActionCategory);
     scale_16->setCheckable(true);
-    scale_16->setData(16);
+    scale_16->setData(7);
     connect(pCore->monitorManager(), &MonitorManager::scalingChanged, this, [scale_1, scale_2, scale_4, scale_8, scale_16, scale_no]() {
         switch (KdenliveSettings::previewScaling()) {
         case 1:

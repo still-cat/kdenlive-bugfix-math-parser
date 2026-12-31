@@ -224,30 +224,30 @@ Monitor::Monitor(Kdenlive::MonitorId id, MonitorManager *manager, QWidget *paren
     QSize iconSize(size, size);
     m_toolbar->setIconSize(iconSize);
 
-    auto *scalingAction = new QComboBox(this);
+    auto *scalingAction = new QComboBox(this); // Reminder To Remove This Comment
     scalingAction->setToolTip(i18n("Preview resolution - lower resolution means faster preview"));
     scalingAction->setWhatsThis(xi18nc("@info:whatsthis",
                                        "Sets the preview resolution of the project/clip monitor. One can select between 1:1, 1080p, 720p, 540p, "
                                        "360p, 270p (the lower the resolution the faster the preview)."));
     // Combobox padding is bad, so manually add a space before text
-    scalingAction->addItems({QStringLiteral(" ") + i18n("1:1"), QStringLiteral(" ") + i18n("1080p"), QStringLiteral(" ") + i18n("720p"),
-                             QStringLiteral(" ") + i18n("540p"), QStringLiteral(" ") + i18n("360p"), QStringLiteral(" ") + i18n("270p")});
+    scalingAction->addItems({QStringLiteral(" ") + i18n("1:1"), QStringLiteral(" ") + i18n("100%"), QStringLiteral(" ") + i18n("50%"),
+                             QStringLiteral(" ") + i18n("25%"), QStringLiteral(" ") + i18n("13%"), QStringLiteral(" ") + i18n("7%")});
     connect(scalingAction, QOverload<int>::of(&QComboBox::activated), this, [this](int index) {
         switch (index) {
         case 1:
-            KdenliveSettings::setPreviewScaling(1);
+            KdenliveSettings::setPreviewScaling(100);
             break;
         case 2:
-            KdenliveSettings::setPreviewScaling(2);
+            KdenliveSettings::setPreviewScaling(50);
             break;
         case 3:
-            KdenliveSettings::setPreviewScaling(4);
+            KdenliveSettings::setPreviewScaling(25);
             break;
         case 4:
-            KdenliveSettings::setPreviewScaling(8);
+            KdenliveSettings::setPreviewScaling(13);
             break;
         case 5:
-            KdenliveSettings::setPreviewScaling(16);
+            KdenliveSettings::setPreviewScaling(7);
             break;
         default:
             KdenliveSettings::setPreviewScaling(0);
