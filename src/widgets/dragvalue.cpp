@@ -31,10 +31,15 @@
 #include <QWheelEvent>
 
 namespace {
+
+// Multi character operator defines
+constexpr QChar OP_PCT_ADD(0xE001); // represents +% : percentage increase
+constexpr QChar OP_PCT_SUB(0xE002); // represents -% : percentage decrease
+
 int getOperatorPriority(const QChar op)
 {
-    if (op == '+' || op == '-') return 1;
-    if (op == '*' || op == '/') return 2;
+    if (op == '+' || op == '-' || op == OP_PCT_ADD || op == OP_PCT_SUB) return 1;
+    if (op == '*' || op == '/' || op == '%') return 2; 
     return 0;
 }
 
@@ -53,9 +58,22 @@ QValidator::State calculate(QStack<double> &nums, QStack<QChar> &ops)
         result = a - b;
     else if (op == '*')
         result = a * b;
-    else if (op == '/' && b != 0)
+    else if (op == '/') {
+        if (b == 0) {return QValidator::Intermediate;}
         result = a / b;
-    else
+    }
+    else if (op == '%') {
+        if (b == 0) {return QValidator::Intermediate;}
+        result = std::fmod(a, b);
+    }
+    else if (op == OP_PCT_ADD) 
+        result = a + (a * (b/100));
+    else if (op == OP_PCT_SUB) 
+        result = a - (a * (b/100));
+    else 
+        return QValidator::Invalid;
+
+    if (std::isinf(result))
         return QValidator::Invalid;
 
     nums.push(result);
@@ -64,7 +82,28 @@ QValidator::State calculate(QStack<double> &nums, QStack<QChar> &ops)
 
 bool isOperator(const QChar op)
 {
-    return op == '+' || op == '-' || op == '*' || op == '/' || op == '(' || op == ')';
+    return op == '+' || op == '-' || op == '*' || op == '/' || op == '(' || op == ')' || op == '%' || op == OP_PCT_ADD || op == OP_PCT_SUB;
+}
+
+struct OperatorDef {
+    QRegularExpression pattern;
+    QChar token;
+    bool allowLeading;   // True, if typing something alone appends to the spinbox's current value
+};
+
+// This method of using the Operator Map preserves intertion order so larger strings to come first
+const QList<OperatorDef> operatorMap = {
+    { QRegularExpression(QStringLiteral(R"(\+\s*%)")), OP_PCT_ADD, true },
+    { QRegularExpression(QStringLiteral(R"(\-\s*%)")), OP_PCT_SUB, true }
+};
+
+QString normalizeOperators(QString expr)
+{
+    QString text = expr;
+    for (const auto &entry : operatorMap) {
+        text.replace(entry.pattern, QString(entry.token));
+    }
+    return text;
 }
 
 double evaluateMathExpression(const QString expr, QValidator::State &state)
@@ -237,21 +276,49 @@ double validateAndInterpret(const QString text, const QWidget *const spinBox, co
         return 0;
     }
 
-    if (copy.contains('%')) {
+    static const QRegularExpression paramRegex(QStringLiteral("%[a-zA-Z0-9_]+"));
+    if (copy.contains(paramRegex)) {
         state = replaceParameters(copy, spinBox);
         if (state != QValidator::Acceptable) {
             return 0;
-        }
+        }}
 
-        // allowing the user to finish their incomplete parameters by returning QValidator::Intermediate
-        static const QRegularExpression regexMathExpr(QRegularExpression::anchoredPattern(R"([0-9.,+\-*/() ]*)"));
-        if (!regexMathExpr.match(copy).hasMatch()) {
-            state = QValidator::Intermediate;
-            return 0;
+    QString normalCopy = normalizeOperators(copy);
+    
+    for (const auto &entry : operatorMap) {
+        if (entry.allowLeading && normalCopy.startsWith(entry.token)) {
+            double currentVal = 0.0;
+            if (const auto *sb = qobject_cast<const QSpinBox *>(spinBox)) {
+                currentVal = sb->value();
+            } else if (const auto *dsb = qobject_cast<const QDoubleSpinBox *>(spinBox)) {
+                currentVal = dsb->value();
+            }
+            QLocale loc = QLocale::system();
+            loc.setNumberOptions(QLocale::OmitGroupSeparator);
+            normalCopy.prepend(loc.toString(currentVal));
+            break;
         }
     }
+    
+    static const QRegularExpression incompleteParameter(QStringLiteral(R"((?:^|[+\-*/()0-9])\s*%%$)"));
+    if (incompleteParameter.match(copy).hasMatch()) {
+        state = QValidator::Intermediate;
+        return 0;
+    }
 
-    double result = evaluateMathExpression(copy, state);
+    if (normalCopy == QLatin1String("+") || normalCopy == QLatin1String("-") || normalCopy == QLatin1String("%")) {
+        state = QValidator::Intermediate;
+        return 0;
+    }
+
+    // allowing the user to finish their incomplete parameters by returning QValidator::Intermediate
+    static const QRegularExpression regexMathExpr(QRegularExpression::anchoredPattern(R"([0-9.,+\-*/()%\x{E001}\x{E002} ]*)"));
+    if (!regexMathExpr.match(normalCopy).hasMatch()) {
+            state = QValidator::Intermediate;
+            return 0;
+    }
+    
+    double result = evaluateMathExpression(normalCopy, state);
     if (state != QValidator::Acceptable) return 0;
     return result;
 }
