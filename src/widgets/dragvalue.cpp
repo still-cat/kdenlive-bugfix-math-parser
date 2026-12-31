@@ -90,13 +90,14 @@ double evaluateMathExpression(const QString expr, QValidator::State &state)
         //  check for normal number || check for negative number
         if (c.isDigit() || c == locale.decimalPoint() || (c == '-' && (prevValidChar == ' ' || isOperator(prevValidChar)))) {
             if (prevIsValue) {
-                state = QValidator::Invalid;
+                state = QValidator::Invalid;    
                 return 0;
             }
 
             QString str;
             do {
                 str.append(expr[i]);
+                nowValidChar = expr[i];
                 i++;
             } while (i < expr.length() && (expr[i].isDigit() || expr[i] == locale.decimalPoint()));
 
