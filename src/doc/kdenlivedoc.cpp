@@ -387,6 +387,7 @@ void KdenliveDoc::initializeProperties(bool newDocument, std::pair<int, int> tra
     m_documentProperties[QStringLiteral("seekOffset")] = QString::number(TimelineModel::seekDuration);
     m_documentProperties[QStringLiteral("audioChannels")] = QString::number(audioChannels);
     m_documentProperties[QStringLiteral("uuid")] = m_uuid.toString();
+    m_documentProperties[QStringLiteral("previewscaling")] = QString::number(KdenliveSettings::previewScaling());
     if (newDocument) {
         QMap<QString, QString> sequenceProperties;
         // video tracks are after audio tracks, and the UI shows them from highest position to lowest position
@@ -2088,7 +2089,9 @@ bool KdenliveDoc::loadDocumentProperties()
             }
         }
     }
-
+    if (!m_documentProperties.contains(QStringLiteral("previewscaling"))) {
+        m_documentProperties.insert(QStringLiteral("previewscaling"), QString::number(KdenliveSettings::previewScaling()));
+    }
     QString profile = m_documentProperties.value(QStringLiteral("profile"));
     // Ensure that the profile path matches the profile's xml description
     list = m_document.elementsByTagName(QStringLiteral("profile"));

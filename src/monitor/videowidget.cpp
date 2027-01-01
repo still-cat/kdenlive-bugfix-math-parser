@@ -22,6 +22,8 @@
 #include "profiles/profilemodel.hpp"
 #include "timeline2/view/qmltypes/thumbnailprovider.h"
 
+#include "utils/previewscalehelper.h"
+
 #include <QApplication>
 #include <QFontDatabase>
 #include <QOpenGLContext>
@@ -859,8 +861,8 @@ int VideoWidget::reconfigure()
             m_consumer->set("channels", pCore->audioChannels());
         }
         m_consumer->set("channel_layout", "auto");
-        if (KdenliveSettings::previewScaling() > 1) {
-            m_consumer->set("scale", KdenliveSettings::previewScaling() / 100);   // Reminder To Remove This Comment
+        if (PreviewScaleHelper::getPreviewScaling().toInt() > 100) {
+            m_consumer->set("scale", PreviewScaleHelper::getPreviewScaling().toInt() / 100);
         }
         // C & D
         if (m_glslManager) {
@@ -1442,18 +1444,13 @@ void VideoWidget::setConsumerProperty(const QString &name, const QString &value)
     }
 }
 
-bool VideoWidget::updateScaling() // Reminder To Remove This Comment
+bool VideoWidget::updateScaling()
 {
     int previewHeight = pCore->getCurrentFrameSize().height();
-    int value = KdenliveSettings::previewScaling();
+    int value = PreviewScaleHelper::getPreviewScaling().toInt();
 
     if (value > 0) {
-        int minPercentage = 100;
-
-        if (previewHeight >= 270) {
-            minPercentage = (270 * 100 + previewHeight - 1) / previewHeight;
-        }
-        value = qMax(value, minPercentage);
+        value = qMax(value, PreviewScaleHelper::minScalingPercentage(previewHeight));
         previewHeight = (previewHeight * value) / 100;
     }
 

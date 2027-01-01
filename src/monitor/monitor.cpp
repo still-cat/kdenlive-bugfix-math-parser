@@ -42,6 +42,8 @@ SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 #include "timeline2/view/timelinewidget.h"
 #include "transitions/transitionsrepository.hpp"
 
+#include "utils/previewscalehelper.h"
+
 #include "KLocalizedString"
 #include <KActionMenu>
 #include <KColorScheme>
@@ -223,34 +225,34 @@ Monitor::Monitor(Kdenlive::MonitorId id, MonitorManager *manager, QWidget *paren
     int size = style()->pixelMetric(QStyle::PM_SmallIconSize);
     QSize iconSize(size, size);
     m_toolbar->setIconSize(iconSize);
-
+    
     auto *scalingAction = new QComboBox(this); // Reminder To Remove This Comment
     scalingAction->setToolTip(i18n("Preview resolution - lower resolution means faster preview"));
     scalingAction->setWhatsThis(xi18nc("@info:whatsthis",
-                                       "Sets the preview resolution of the project/clip monitor. One can select between 1:1, 1080p, 720p, 540p, "
-                                       "360p, 270p (the lower the resolution the faster the preview)."));
+                                       "Sets the preview resolution of the project/clip monitor. Lower percentages reduce preview resolution "
+                                       "for faster playback, while higher percentages preserve detail."));
     // Combobox padding is bad, so manually add a space before text
     scalingAction->addItems({QStringLiteral(" ") + i18n("1:1"), QStringLiteral(" ") + i18n("100%"), QStringLiteral(" ") + i18n("50%"),
                              QStringLiteral(" ") + i18n("25%"), QStringLiteral(" ") + i18n("13%"), QStringLiteral(" ") + i18n("7%")});
     connect(scalingAction, QOverload<int>::of(&QComboBox::activated), this, [this](int index) {
         switch (index) {
         case 1:
-            KdenliveSettings::setPreviewScaling(100);
+            PreviewScaleHelper::setPreviewScale(100);         
             break;
         case 2:
-            KdenliveSettings::setPreviewScaling(50);
+            PreviewScaleHelper::setPreviewScale(50);         
             break;
         case 3:
-            KdenliveSettings::setPreviewScaling(25);
+            PreviewScaleHelper::setPreviewScale(25);         
             break;
         case 4:
-            KdenliveSettings::setPreviewScaling(13);
+            PreviewScaleHelper::setPreviewScale(13);         
             break;
         case 5:
-            KdenliveSettings::setPreviewScaling(7);
+            PreviewScaleHelper::setPreviewScale(7);         
             break;
         default:
-            KdenliveSettings::setPreviewScaling(0);
+            PreviewScaleHelper::setPreviewScale(0);         
         }
         Q_EMIT m_monitorManager->scalingChanged();
         Q_EMIT m_monitorManager->updatePreviewScaling();
@@ -259,20 +261,20 @@ Monitor::Monitor(Kdenlive::MonitorId id, MonitorManager *manager, QWidget *paren
 
     connect(manager, &MonitorManager::updatePreviewScaling, this, [this, scalingAction]() {
         m_glMonitor->updateScaling();
-        switch (KdenliveSettings::previewScaling()) {
-        case 1:
+        switch (PreviewScaleHelper::getPreviewScaling().toInt()) {
+        case 100:
             scalingAction->setCurrentIndex(1);
             break;
-        case 2:
+        case 50:
             scalingAction->setCurrentIndex(2);
             break;
-        case 4:
+        case 25:
             scalingAction->setCurrentIndex(3);
             break;
-        case 8:
+        case 13:
             scalingAction->setCurrentIndex(4);
             break;
-        case 16:
+        case 7:
             scalingAction->setCurrentIndex(5);
             break;
         default:
@@ -1502,9 +1504,9 @@ void Monitor::slotExtractCurrentFrame(QString frameName, bool addToProject, bool
     }
     if (toClipboard) {
         // Disable preview scaling if any
-        int previewScale = KdenliveSettings::previewScaling();
+        int previewScale = PreviewScaleHelper::getPreviewScaling().toInt();
         if (previewScale > 0) {
-            KdenliveSettings::setPreviewScaling(0);
+            PreviewScaleHelper::setPreviewScale(0);
             m_glMonitor->updateScaling();
         }
         QStringList proxiedClips;
@@ -1534,7 +1536,7 @@ void Monitor::slotExtractCurrentFrame(QString frameName, bool addToProject, bool
                     QApplication::clipboard()->setImage(img);
                 }
                 if (previewScale > 0) {
-                    KdenliveSettings::setPreviewScaling(previewScale);
+                    PreviewScaleHelper::setPreviewScale(previewScale);
                     m_glMonitor->updateScaling();
                 }
                 // Re-enable proxy on those clips

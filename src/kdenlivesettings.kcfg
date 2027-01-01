@@ -1174,7 +1174,7 @@
       <default>0x05</default>
     </entry>
 
-    <entry name="previewScaling" type="Int">
+    <entry name="previewScaling" type="Int">  
       <label>Multiply monitor resolution by this percentage to speedup preview.</label>
       <default>100</default>
     </entry>

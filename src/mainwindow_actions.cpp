@@ -15,6 +15,8 @@
 #include "timeline2/view/timelinewidget.h"
 #include "transitions/transitionsrepository.hpp"
 
+#include "utils/previewscalehelper.h"
+
 #include <KActionCollection>
 #include <KActionMenu>
 #include <KColorSchemeMenu>
@@ -749,20 +751,20 @@ void MainWindow::setupActions()
     scale_16->setCheckable(true);
     scale_16->setData(7);
     connect(pCore->monitorManager(), &MonitorManager::scalingChanged, this, [scale_1, scale_2, scale_4, scale_8, scale_16, scale_no]() {
-        switch (KdenliveSettings::previewScaling()) {
-        case 1:
+        switch (PreviewScaleHelper::getPreviewScaling().toInt()) {
+        case 100:
             scale_1->setChecked(true);
             break;
-        case 2:
+        case 50:
             scale_2->setChecked(true);
             break;
-        case 4:
+        case 25:
             scale_4->setChecked(true);
             break;
-        case 8:
+        case 13:
             scale_8->setChecked(true);
             break;
-        case 16:
+        case 7:
             scale_16->setChecked(true);
             break;
         default:
@@ -773,7 +775,7 @@ void MainWindow::setupActions()
     Q_EMIT pCore->monitorManager()->scalingChanged();
     connect(m_scaleGroup, &QActionGroup::triggered, this, [](QAction *ac) {
         int scaling = ac->data().toInt();
-        KdenliveSettings::setPreviewScaling(scaling);
+        PreviewScaleHelper::setPreviewScale(scaling);
         // Clear timeline selection so that any qml monitor scene is reset
         Q_EMIT pCore->monitorManager()->updatePreviewScaling();
     });
