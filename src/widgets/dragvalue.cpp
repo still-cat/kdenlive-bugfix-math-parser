@@ -300,8 +300,8 @@ double validateAndInterpret(const QString text, const QWidget *const spinBox, co
         }
     }
     
-    static const QRegularExpression incompleteParameter(QStringLiteral(R"((?:^|[+\-*/()0-9])\s*%%$)"));
-    if (incompleteParameter.match(copy).hasMatch()) {
+    static const QRegularExpression incompleteParameter(QStringLiteral(R"((?:^|[+\-*/()%0-9\x{E001}\x{E002}])\s*%$)"));
+    if (incompleteParameter.match(normalCopy).hasMatch()) {
         state = QValidator::Intermediate;
         return 0;
     }
