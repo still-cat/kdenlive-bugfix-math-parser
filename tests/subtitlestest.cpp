@@ -10,6 +10,7 @@
 #include "definitions.h"
 #include "doc/docundostack.hpp"
 #include "doc/kdenlivedoc.h"
+#include "timeline2/model/timelinefunctions.hpp"
 #include <QTemporaryDir>
 #include <qjsonarray.h>
 
@@ -164,6 +165,63 @@ TEST_CASE("Read subtitle file", "[Subtitles]")
         subtitleModel->importSubtitle(subtitleFile);
         // Ensure the 2 dialogues are loaded
         REQUIRE(subtitleModel->rowCount() == 2);
+        subtitleModel->removeAllSubtitles();
+        REQUIRE(subtitleModel->rowCount() == 0);
+    }
+
+    SECTION("Load VTT subtitle file with cue identifiers")
+    {
+        QTemporaryDir dir;
+        REQUIRE(dir.isValid());
+        const QString subtitleFile = dir.filePath(QStringLiteral("cue-ids.vtt"));
+        QFile file(subtitleFile);
+        REQUIRE(file.open(QIODevice::WriteOnly | QIODevice::Text));
+        file.write("WEBVTT\n\n1\n00:00:00.600 --> 00:00:02.000\nThis is the first title\n\nintro-2\n00:00:02.400 --> 00:00:04.400\nThis is the end\n");
+        file.close();
+        subtitleModel->importSubtitle(subtitleFile);
+        // Ensure the 2 dialogues are loaded, without their identifier
+        REQUIRE(subtitleModel->rowCount() == 2);
+        const auto allSubs = subtitleModel->getAllSubtitles();
+        CHECK(allSubs.at(0).second.text() == QStringLiteral("This is the first title"));
+        CHECK(allSubs.at(1).second.text() == QStringLiteral("This is the end"));
+        subtitleModel->removeAllSubtitles();
+        REQUIRE(subtitleModel->rowCount() == 0);
+    }
+
+    SECTION("Subtitle file of a render zone")
+    {
+        // At 25 fps: "one" from frame 0 to 50, "two" from 50 to 100, "three" from 75 to 150
+        REQUIRE(subtitleModel->addSubtitle(KdenliveTests::getNextId(), {0, GenTime(0, 25)},
+                                           SubtitleEvent(true, GenTime(50, 25), "Default", "", 0, 0, 0, "", QStringLiteral("one")), false, false));
+        REQUIRE(subtitleModel->addSubtitle(KdenliveTests::getNextId(), {0, GenTime(50, 25)},
+                                           SubtitleEvent(true, GenTime(100, 25), "Default", "", 0, 0, 0, "", QStringLiteral("two")), false, false));
+        REQUIRE(subtitleModel->addSubtitle(KdenliveTests::getNextId(), {0, GenTime(75, 25)},
+                                           SubtitleEvent(true, GenTime(150, 25), "Default", "", 0, 0, 0, "", QStringLiteral("three")), false, false));
+        QTemporaryDir dir;
+        REQUIRE(dir.isValid());
+        const QString subtitleFile = dir.filePath(QStringLiteral("zone.srt"));
+        auto zoneFile = [&](int in, int out) {
+            subtitleModel->subtitleFileFromZone(in, out, subtitleFile);
+            QFile file(subtitleFile);
+            REQUIRE(file.open(QIODevice::ReadOnly));
+            return file.readAll().toStdString();
+        };
+        // Zone of the frames 50 to 99, like a render section between guides at 50 and 100: the times are relative to the zone
+        // and the subtitles end with the zone
+        CHECK(zoneFile(50, 99) == R"(1
+00:00:00,000 --> 00:00:02,000
+two
+
+2
+00:00:01,000 --> 00:00:02,000
+three
+
+)");
+        CHECK(zoneFile(100, 149) == R"(1
+00:00:00,000 --> 00:00:02,000
+three
+
+)");
         subtitleModel->removeAllSubtitles();
         REQUIRE(subtitleModel->rowCount() == 0);
     }
@@ -390,6 +448,62 @@ surrounded by whitespace
         subtitleModel->switchLocked();
         subtitleModel->removeAllSubtitles();
         CHECK(subtitleModel->getItemsInRange(-1, 0, -1).empty());
+    }
+
+    SECTION("Groups containing a subtitle are restored from saved data")
+    {
+        const double fps = pCore->getCurrentFps();
+        const QString binId = KdenliveTests::createProducer(pCore->getProjectProfile(), "red", binModel);
+        int clip = -1;
+        REQUIRE(timeline->requestClipInsertion(binId, timeline->getTrackIndexFromPosition(2), 0, clip, true, true, false));
+        const int layer = GENERATE(0, 1);
+        subtitleModel->setMaxLayer(1);
+        const int subtitle = KdenliveTests::getNextId();
+        REQUIRE(subtitleModel->addSubtitle(subtitle, {layer, GenTime(100, fps)},
+                                           SubtitleEvent(true, GenTime(120, fps), "Default", "", 0, 0, 0, "", QStringLiteral("Grouped")), false, false));
+        REQUIRE(timeline->requestClipsGroup({clip, subtitle}, true, GroupType::Normal) > 0);
+        timeline->requestClearSelection();
+        const std::unordered_set<int> expected = timeline->getGroupElements(clip);
+        REQUIRE(expected == std::unordered_set<int>{clip, subtitle});
+        const QString saved = timeline->groupsData();
+        REQUIRE(timeline->requestClipUngroup(clip, true));
+        REQUIRE(timeline->getGroupElements(clip).size() == 1);
+        // Opening a project loads the groups from this data, once the subtitles are there
+        timeline->loadGroups(saved);
+        CHECK(timeline->getGroupElements(clip) == expected);
+    }
+
+    SECTION("Pasting a group where a subtitle already exists")
+    {
+        const double fps = pCore->getCurrentFps();
+        const QString binId = KdenliveTests::createProducer(pCore->getProjectProfile(), "red", binModel);
+        const int track = timeline->getTrackIndexFromPosition(2);
+        const int otherTrack = timeline->getTrackIndexFromPosition(3);
+        int clip = -1;
+        REQUIRE(timeline->requestClipInsertion(binId, track, 0, clip, true, true, false));
+        const int subtitle = KdenliveTests::getNextId();
+        REQUIRE(subtitleModel->addSubtitle(subtitle, {0, GenTime(5, fps)},
+                                           SubtitleEvent(true, GenTime(15, fps), "Default", "", 0, 0, 0, "", QStringLiteral("Grouped")), false, false));
+        REQUIRE(timeline->requestClipsGroup({clip, subtitle}, true, GroupType::Normal) > 0);
+        timeline->requestClearSelection();
+        const std::unordered_set<int> group = timeline->getGroupElements(clip);
+        REQUIRE(group.size() == 2);
+        const QString copied = TimelineFunctions::copyClips(timeline, {clip, subtitle});
+
+        // The subtitle cannot be added at the same position, so nothing is pasted and the existing group is not changed
+        CHECK_FALSE(TimelineFunctions::pasteClips(timeline, copied, otherTrack, 0));
+        CHECK(timeline->getClipsCount() == 1);
+        CHECK(subtitleModel->rowCount() == 1);
+        CHECK(timeline->getGroupElements(clip) == group);
+
+        // At a free position the copy gets its own group
+        REQUIRE(TimelineFunctions::pasteClips(timeline, copied, otherTrack, 100));
+        CHECK(timeline->getClipsCount() == 2);
+        CHECK(subtitleModel->rowCount() == 2);
+        CHECK(timeline->getGroupElements(clip) == group);
+        const int pastedClip = timeline->getClipByStartPosition(otherTrack, 100);
+        REQUIRE(pastedClip > -1);
+        CHECK(timeline->getGroupElements(pastedClip).size() == 2);
     }
 
     SECTION("Read start/end time of the subtitles")

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: l 10n\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:07+0000\n"
+"POT-Creation-Date: 2027-01-02 00:59+0000\n"
 "PO-Revision-Date: 2019-07-12 21:09+0300\n"
 "Last-Translator: Moo\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -21255,7 +21255,7 @@ msgctxt "@info:whatsthis"
 msgid "Toggles the display of keyframes in the clip on the timeline"
 msgstr ""
 
-#: src/assets/assetpanel.cpp:278 src/monitor/monitor.cpp:2129
+#: src/assets/assetpanel.cpp:278 src/monitor/monitor.cpp:2128
 #, fuzzy, kde-format
 #| msgid "Edit Duration"
 msgid "Exit Mask Mode ?"
@@ -21469,7 +21469,7 @@ msgid "Delete keyframes"
 msgstr "Ištrinti kadrą"
 
 #: src/assets/keyframes/model/keyframemodellist.cpp:804
-#: src/assets/model/assetparametermodel.cpp:1924
+#: src/assets/model/assetparametermodel.cpp:1940
 #, fuzzy, kde-format
 #| msgid "effect"
 msgid "Update effect"
@@ -21578,14 +21578,14 @@ msgstr "Pirmas kadras"
 msgid "Update %1"
 msgstr "Atnaujinti profilį"
 
-#: src/assets/model/assetparametermodel.cpp:1761
-#: src/assets/model/assetparametermodel.cpp:1808
+#: src/assets/model/assetparametermodel.cpp:1777
+#: src/assets/model/assetparametermodel.cpp:1824
 #, fuzzy, kde-format
 #| msgid "Cannot open file %1"
 msgid "Cannot open preset file %1"
 msgstr "Nepavyksta atverti failo %1"
 
-#: src/assets/model/assetparametermodel.cpp:1898
+#: src/assets/model/assetparametermodel.cpp:1914
 #, fuzzy, kde-format
 #| msgid "Failed to create file."
 msgctxt "@info:status"
@@ -22106,7 +22106,7 @@ msgid "No audio"
 msgstr "Išskleisti į"
 
 #: src/audiomixer/audiolevels/audiolevelwidget.cpp:430
-#: src/audiomixer/mixerwidget.cpp:154 src/audiomixer/mixerwidget.cpp:609
+#: src/audiomixer/mixerwidget.cpp:154 src/audiomixer/mixerwidget.cpp:612
 #: src/mltcontroller/clippropertiescontroller.cpp:1050
 #, fuzzy, kde-format
 #| msgid "B"
@@ -22559,7 +22559,7 @@ msgid ""
 msgstr ""
 
 #: src/bin/bin.cpp:2723 src/bin/bin.cpp:2976
-#: src/bin/model/subtitlemodel.cpp:422
+#: src/bin/model/subtitlemodel.cpp:425
 #, kde-format
 msgid "The selected file %1 is invalid."
 msgstr ""
@@ -23703,37 +23703,37 @@ msgstr "Pridėti paveikslėlį"
 msgid "Edit global subtitle style"
 msgstr "Pridėti gairę"
 
-#: src/bin/model/subtitlemodel.cpp:432 src/bin/model/subtitlemodel.cpp:654
-#: src/bin/model/subtitlemodel.cpp:1649 src/bin/model/subtitlemodel.cpp:2255
-#: src/bin/model/subtitlemodel.cpp:2322 src/bin/model/subtitlemodel.cpp:2355
-#: src/bin/model/subtitlemodel.cpp:2388 src/bin/model/subtitlemodel.cpp:2421
-#: src/bin/model/subtitlemodel.cpp:2454
+#: src/bin/model/subtitlemodel.cpp:435 src/bin/model/subtitlemodel.cpp:662
+#: src/bin/model/subtitlemodel.cpp:1661 src/bin/model/subtitlemodel.cpp:2267
+#: src/bin/model/subtitlemodel.cpp:2334 src/bin/model/subtitlemodel.cpp:2367
+#: src/bin/model/subtitlemodel.cpp:2400 src/bin/model/subtitlemodel.cpp:2433
+#: src/bin/model/subtitlemodel.cpp:2466
 #, fuzzy, kde-format
 #| msgid "Add guide"
 msgid "Edit subtitle"
 msgstr "Pridėti gairę"
 
-#: src/bin/model/subtitlemodel.cpp:712 src/bin/model/subtitlemodel.cpp:1750
+#: src/bin/model/subtitlemodel.cpp:720 src/bin/model/subtitlemodel.cpp:1762
 #: src/timeline2/model/timelinefunctions.cpp:294
 #, kde-format
 msgid "Cut clip"
 msgstr ""
 
-#: src/bin/model/subtitlemodel.cpp:896 src/bin/model/subtitlemodel.cpp:1672
+#: src/bin/model/subtitlemodel.cpp:904 src/bin/model/subtitlemodel.cpp:1684
 #: src/timeline2/model/timelinemodel.cpp:4115
 #, fuzzy, kde-format
 #| msgid "Delete guide"
 msgid "Resize subtitle"
 msgstr "Gairės pašalinimas"
 
-#: src/bin/model/subtitlemodel.cpp:1097
+#: src/bin/model/subtitlemodel.cpp:1105
 #: src/timeline2/model/timelinemodel.cpp:1506
 #, fuzzy, kde-format
 #| msgid "Move guide"
 msgid "Move subtitle"
 msgstr "Gairės perkėlimas"
 
-#: src/bin/model/subtitlemodel.cpp:1264
+#: src/bin/model/subtitlemodel.cpp:1276
 #: src/effects/effectstack/view/collapsibleeffectview.cpp:732
 #: src/effects/effectstack/view/effectstackview.cpp:790
 #: src/project/cliptranscode.cpp:153 src/project/dialogs/archivewidget.cpp:992
@@ -23744,56 +23744,56 @@ msgid ""
 "Do you want to overwrite it?"
 msgstr ""
 
-#: src/bin/model/subtitlemodel.cpp:1320
+#: src/bin/model/subtitlemodel.cpp:1332
 #, fuzzy, kde-format
 #| msgid "Cannot create temporary file"
 msgid "Could not write to subtitles file: %1"
 msgstr "Negaliu sukurti laikinos bylos!"
 
-#: src/bin/model/subtitlemodel.cpp:1684 src/titler/titlewidget.cpp:453
+#: src/bin/model/subtitlemodel.cpp:1696 src/titler/titlewidget.cpp:453
 #, kde-format
 msgid "Add Text"
 msgstr ""
 
-#: src/bin/model/subtitlemodel.cpp:1710 src/dialogs/subtitleedit.cpp:289
+#: src/bin/model/subtitlemodel.cpp:1722 src/dialogs/subtitleedit.cpp:289
 #, fuzzy, kde-format
 #| msgid "Add guide"
 msgid "Add subtitle"
 msgstr "Pridėti gairę"
 
-#: src/bin/model/subtitlemodel.cpp:1774 src/dialogs/managesubtitles.cpp:730
+#: src/bin/model/subtitlemodel.cpp:1786 src/dialogs/managesubtitles.cpp:730
 #: src/dialogs/subtitleedit.cpp:299
 #, fuzzy, kde-format
 #| msgid "Delete guide"
 msgid "Delete subtitle"
 msgstr "Gairės pašalinimas"
 
-#: src/bin/model/subtitlemodel.cpp:1846
+#: src/bin/model/subtitlemodel.cpp:1858
 #, fuzzy, kde-format
 #| msgid "Delete guide"
 msgid "Delete subtitle layer"
 msgstr "Gairės pašalinimas"
 
-#: src/bin/model/subtitlemodel.cpp:1873
+#: src/bin/model/subtitlemodel.cpp:1885
 #, fuzzy, kde-format
 #| msgid "Create new profile"
 msgid "Create subtitle layer"
 msgstr "Sukurti naują profilį"
 
-#: src/bin/model/subtitlemodel.cpp:1985 src/bin/model/subtitlemodel.cpp:1988
+#: src/bin/model/subtitlemodel.cpp:1997 src/bin/model/subtitlemodel.cpp:2000
 #, fuzzy, kde-format
 #| msgid "untitled"
 msgctxt "@item:inlistbox subtitle track name"
 msgid "Subtitle %1"
 msgstr "nepavadintas"
 
-#: src/bin/model/subtitlemodel.cpp:2099
+#: src/bin/model/subtitlemodel.cpp:2111
 #, fuzzy, kde-format
 #| msgid "Cannot create temporary file"
 msgid "Cannot create more than %1 layers in subtitles."
 msgstr "Negaliu sukurti laikinos bylos!"
 
-#: src/bin/model/subtitlemodel.cpp:2291
+#: src/bin/model/subtitlemodel.cpp:2303
 #, kde-format
 msgid "Assign a new style to a subtitle."
 msgstr ""
@@ -23901,7 +23901,7 @@ msgstr "Išsaugoti profilį"
 
 #: src/bin/projectclip.cpp:1408 src/dialogs/clipcreationdialog.cpp:138
 #: src/jobs/cuttask.cpp:169 src/jobs/speedtask.cpp:117
-#: src/timeline2/model/timelinefunctions.cpp:1582
+#: src/timeline2/model/timelinefunctions.cpp:1593
 #, fuzzy, kde-format
 #| msgid "File extension:"
 msgid "File already exists"
@@ -24068,48 +24068,48 @@ msgstr "Pridėti paveikslėlį"
 msgid "New tag"
 msgstr ""
 
-#: src/capture/mediacapture.cpp:142
+#: src/capture/mediacapture.cpp:140
 #, fuzzy, kde-format
 #| msgid "Video without audio track"
 msgid "No audio device found"
 msgstr "Video be garso takelio"
 
-#: src/capture/mediacapture.cpp:152
+#: src/capture/mediacapture.cpp:150
 #, kde-format
 msgid "Recording format adjusted to %1 channels, %2Hz."
 msgstr ""
 
-#: src/capture/mediacapture.cpp:224
+#: src/capture/mediacapture.cpp:219
 #, fuzzy, kde-format
 #| msgid "Archiving..."
 msgid "Error accessing %1"
 msgstr "Archyvuojama..."
 
-#: src/capture/mediacapture.cpp:233
+#: src/capture/mediacapture.cpp:227
 #, fuzzy, kde-format
 #| msgid "Monitor"
 msgid "Monitoring through %1"
 msgstr "Monitorius"
 
-#: src/capture/mediacapture.cpp:302 src/capture/mediacapture.cpp:344
+#: src/capture/mediacapture.cpp:280 src/capture/mediacapture.cpp:334
 #, fuzzy, kde-format
 #| msgid "Cannot create temporary file"
 msgid "Cannot record to %1: %2"
 msgstr "Negaliu sukurti laikinos bylos!"
 
-#: src/capture/mediacapture.cpp:323
+#: src/capture/mediacapture.cpp:303 src/timeline2/view/timelinetabs.cpp:437
+#, kde-format
+msgid "Enable audio monitoring from the Mixer to record"
+msgstr ""
+
+#: src/capture/mediacapture.cpp:309
 #, kde-format
 msgid ""
 "Monitoring audio. Press <b>Space</b> to start/pause recording, <b>Esc</b> to "
 "end."
 msgstr ""
 
-#: src/capture/mediacapture.cpp:329 src/timeline2/view/timelinetabs.cpp:437
-#, kde-format
-msgid "Enable audio monitoring from the Mixer to record"
-msgstr ""
-
-#: src/capture/mediacapture.cpp:430 src/monitor/recmanager.cpp:194
+#: src/capture/mediacapture.cpp:394 src/monitor/recmanager.cpp:194
 #, fuzzy, kde-format
 #| msgid "Capture"
 msgctxt "capture as a prefix to the filename of a recorded audio/video file"
@@ -24939,8 +24939,8 @@ msgstr "Importuoti"
 #: src/render/renderrequest.cpp:323
 #: src/renderpresets/renderpresetrepository.cpp:428
 #: src/renderpresets/renderpresetrepository.cpp:484
-#: src/timeline2/view/timelinecontroller.cpp:6031
-#: src/timeline2/view/timelinecontroller.cpp:6036
+#: src/timeline2/view/timelinecontroller.cpp:6033
+#: src/timeline2/view/timelinecontroller.cpp:6038
 #: src/titler/titlewidget.cpp:2652
 #, kde-format
 msgid "Cannot write to file %1"
@@ -32506,7 +32506,7 @@ msgid "Fit all Tracks in View"
 msgstr ""
 
 #: src/mainwindow_actions.cpp:1048
-#: src/timeline2/view/timelinecontroller.cpp:5756
+#: src/timeline2/view/timelinecontroller.cpp:5758
 #, fuzzy, kde-format
 #| msgid "Image size"
 msgid "Sequence effects"
@@ -33037,7 +33037,7 @@ msgid "Audio streams"
 msgstr "Garso srautas %1"
 
 #: src/mltcontroller/clippropertiescontroller.cpp:869
-#: src/monitor/monitor.cpp:2256
+#: src/monitor/monitor.cpp:2255
 #, kde-format
 msgid "Merge all streams"
 msgstr ""
@@ -33514,7 +33514,7 @@ msgstr "Įkelti paveikslėlį"
 msgid "Export image using source resolution"
 msgstr ""
 
-#: src/monitor/monitor.cpp:2241 src/monitor/monitor.cpp:2367
+#: src/monitor/monitor.cpp:2240 src/monitor/monitor.cpp:2366
 #, fuzzy, kde-format
 #| msgid "Audio stream %1"
 msgid "%1 audio stream"
@@ -33524,72 +33524,72 @@ msgstr[1] "Garso srautas %1"
 msgstr[2] "Garso srautas %1"
 msgstr[3] "Garso srautas %1"
 
-#: src/monitor/monitor.cpp:2685
+#: src/monitor/monitor.cpp:2684
 #, kde-format
 msgid "Cannot initialize Movit's GLSL manager, please disable Movit"
 msgstr ""
 
-#: src/monitor/monitor.cpp:2727 src/monitor/monitor.cpp:2784
+#: src/monitor/monitor.cpp:2726 src/monitor/monitor.cpp:2783
 #, kde-format
 msgid ""
 "The alphagrad filter is required for that feature, please install frei0r and "
 "restart Kdenlive"
 msgstr ""
 
-#: src/monitor/monitor.cpp:2747
+#: src/monitor/monitor.cpp:2746
 #, fuzzy, kde-format
 #| msgid "effect"
 msgid "Clip has no effects"
 msgstr "efektas"
 
-#: src/monitor/monitor.cpp:2749
+#: src/monitor/monitor.cpp:2748
 #, kde-format
 msgid "Select a clip in project bin to compare effect"
 msgstr ""
 
-#: src/monitor/monitor.cpp:2791
+#: src/monitor/monitor.cpp:2790
 #, kde-format
 msgid ""
 "The cairoblend transition is required for that feature, please install "
 "frei0r and restart Kdenlive"
 msgstr ""
 
-#: src/monitor/monitor.cpp:2871
+#: src/monitor/monitor.cpp:2870
 #, kde-format
 msgid "Enable edit mode in monitor to edit effect"
 msgstr ""
 
-#: src/monitor/monitor.cpp:3362
+#: src/monitor/monitor.cpp:3361
 #, fuzzy, kde-format
 #| msgid "Add to project"
 msgid "No clip selected in Clip Monitor"
 msgstr "Pridėti į projektą"
 
-#: src/monitor/monitor.cpp:3383
+#: src/monitor/monitor.cpp:3382
 #, fuzzy, kde-format
 #| msgid "Cannot write to file %1"
 msgid "Cannot get producer for Clip Monitor"
 msgstr "Nepavysta rašyti į failą %1"
 
-#: src/monitor/monitor.cpp:3465 src/monitor/monitor.cpp:3496
-#: src/timeline2/view/timelinecontroller.cpp:6555
+#: src/monitor/monitor.cpp:3464 src/monitor/monitor.cpp:3495
+#: src/timeline2/view/timelinecontroller.cpp:6557
 #, kde-format
 msgid "No valid zone defined. Please set in/out points first."
 msgstr ""
 
-#: src/monitor/monitor.cpp:3475
+#: src/monitor/monitor.cpp:3474
 #, kde-format
 msgid "Create Range Marker from Zone"
 msgstr ""
 
-#: src/monitor/monitor.cpp:3481 src/monitor/monitor.cpp:3502
-#: src/timeline2/view/timelinecontroller.cpp:6570
+#: src/monitor/monitor.cpp:3480 src/monitor/monitor.cpp:3501
+#: src/timeline2/view/timelinecontroller.cpp:6572
 #, kde-format
 msgid "Range marker created from zone"
 msgstr ""
 
-#: src/monitor/monitor.cpp:3483 src/monitor/monitor.cpp:3504
-#: src/timeline2/view/timelinecontroller.cpp:6573
+#: src/monitor/monitor.cpp:3482 src/monitor/monitor.cpp:3503
+#: src/timeline2/view/timelinecontroller.cpp:6575
 #, fuzzy, kde-format
 #| msgid "Failed to create file."
 msgid "Failed to create range marker from zone"
@@ -33745,7 +33745,7 @@ msgid "Go to Zone End"
 msgstr ""
 
 #: src/monitor/monitorproxy.cpp:851
-#: src/timeline2/view/timelinecontroller.cpp:6562
+#: src/timeline2/view/timelinecontroller.cpp:6564
 #, fuzzy, kde-format
 #| msgid "Rename folder"
 msgid "Zone marker"
@@ -33843,12 +33843,12 @@ msgstr ""
 msgid "Click to refresh audio waveform"
 msgstr "Garso banga"
 
-#: src/monitor/view/ClipMonitor.qml:339 src/monitor/view/ProjectMonitor.qml:177
+#: src/monitor/view/ClipMonitor.qml:339 src/monitor/view/ProjectMonitor.qml:179
 #, kde-format
 msgid "%1fps"
 msgstr ""
 
-#: src/monitor/view/ClipMonitor.qml:378 src/monitor/view/ProjectMonitor.qml:208
+#: src/monitor/view/ClipMonitor.qml:378 src/monitor/view/ProjectMonitor.qml:210
 #, kde-format
 msgid "In Point"
 msgstr ""
@@ -33858,7 +33858,7 @@ msgstr ""
 msgid "In/Out Point"
 msgstr ""
 
-#: src/monitor/view/ClipMonitor.qml:401 src/monitor/view/ProjectMonitor.qml:224
+#: src/monitor/view/ClipMonitor.qml:401 src/monitor/view/ProjectMonitor.qml:226
 #, kde-format
 msgid "Out Point"
 msgstr ""
@@ -34102,7 +34102,7 @@ msgid ""
 "for toolbar, <b>Wheel</b> or <b>arrows</b> to seek, <b>Ctrl wheel</b> to zoom"
 msgstr ""
 
-#: src/monitor/view/ProjectMonitor.qml:277
+#: src/monitor/view/ProjectMonitor.qml:279
 #, fuzzy, kde-format
 #| msgid "Transcode"
 msgctxt "@tooltip Transform, a tool to resize"
@@ -37398,131 +37398,131 @@ msgstr "Centro korekcija"
 msgid "Cannot enable multitrack view on a single track"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:1574
+#: src/timeline2/model/timelinefunctions.cpp:1585
 #, kde-format
 msgid "Add Clip to Library"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:1574
+#: src/timeline2/model/timelinefunctions.cpp:1585
 #, kde-format
 msgid "Enter a name for the clip in Library"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:1981
+#: src/timeline2/model/timelinefunctions.cpp:1992
 #, fuzzy, kde-format
 #| msgid "Mute video clip"
 msgid "Paste clips"
 msgstr "Nutildyti video iškarpą"
 
-#: src/timeline2/model/timelinefunctions.cpp:1995
-#: src/timeline2/model/timelinefunctions.cpp:2169
-#: src/timeline2/model/timelinefunctions.cpp:2192
-#: src/timeline2/model/timelinefunctions.cpp:2229
-#: src/timeline2/model/timelinefunctions.cpp:2650
+#: src/timeline2/model/timelinefunctions.cpp:2006
+#: src/timeline2/model/timelinefunctions.cpp:2180
+#: src/timeline2/model/timelinefunctions.cpp:2203
+#: src/timeline2/model/timelinefunctions.cpp:2240
+#: src/timeline2/model/timelinefunctions.cpp:2661
 #, kde-format
 msgid "Not enough tracks to paste clipboard"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:2064
+#: src/timeline2/model/timelinefunctions.cpp:2075
 #, kde-format
 msgid "Another paste operation is in progress"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:2077
+#: src/timeline2/model/timelinefunctions.cpp:2088
 #, kde-format
 msgid "No valid data in clipboard"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:2115
+#: src/timeline2/model/timelinefunctions.cpp:2126
 #, kde-format
 msgid ""
 "Not enough tracks to paste clipboard (requires %1 audio, %2 video tracks)"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:2258
-#: src/timeline2/model/timelinefunctions.cpp:2279
-#: src/timeline2/model/timelinefunctions.cpp:2310
-#: src/timeline2/model/timelinefunctions.cpp:2315
+#: src/timeline2/model/timelinefunctions.cpp:2269
+#: src/timeline2/model/timelinefunctions.cpp:2290
+#: src/timeline2/model/timelinefunctions.cpp:2321
+#: src/timeline2/model/timelinefunctions.cpp:2326
 #, fuzzy, kde-format
 #| msgid "Mute video clip"
 msgid "Pasted clips"
 msgstr "Nutildyti video iškarpą"
 
-#: src/timeline2/model/timelinefunctions.cpp:2299
+#: src/timeline2/model/timelinefunctions.cpp:2310
 #, kde-format
 msgid ""
 "The source project has a different framerate (%1fps) than your current "
 "project.<br/>Clips or keyframes might be messed up."
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:2301
+#: src/timeline2/model/timelinefunctions.cpp:2312
 #, kde-format
 msgid "Pasting Warning"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:2301
+#: src/timeline2/model/timelinefunctions.cpp:2312
 #: src/titler/titlewidget.cpp:4161
 #, fuzzy, kde-format
 #| msgid "Mute video clip"
 msgid "Paste"
 msgstr "Nutildyti video iškarpą"
 
-#: src/timeline2/model/timelinefunctions.cpp:2434
-#: src/timeline2/model/timelinefunctions.cpp:2558
-#: src/timeline2/model/timelinefunctions.cpp:2586
+#: src/timeline2/model/timelinefunctions.cpp:2445
+#: src/timeline2/model/timelinefunctions.cpp:2569
+#: src/timeline2/model/timelinefunctions.cpp:2597
 #, fuzzy, kde-format
 #| msgid "Audio clip"
 msgid "Could not add bin clip"
 msgstr "Garso iškarpa"
 
-#: src/timeline2/model/timelinefunctions.cpp:2642
+#: src/timeline2/model/timelinefunctions.cpp:2653
 #, kde-format
 msgid "Not all clips were copied successfully"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:2698
-#: src/timeline2/model/timelinefunctions.cpp:2879
+#: src/timeline2/model/timelinefunctions.cpp:2709
+#: src/timeline2/model/timelinefunctions.cpp:2890
 #, kde-format
 msgid "Could not paste items in timeline"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:2903
+#: src/timeline2/model/timelinefunctions.cpp:2914
 #, fuzzy, kde-format
 #| msgid "Mute video clip"
 msgid "Paste timeline clips"
 msgstr "Nutildyti video iškarpą"
 
-#: src/timeline2/model/timelinefunctions.cpp:3125
+#: src/timeline2/model/timelinefunctions.cpp:3136
 #, fuzzy, kde-format
 #| msgid "Remove file"
 msgid "Remove space on track"
 msgstr "Pašalinti failą"
 
-#: src/timeline2/model/timelinefunctions.cpp:3161
+#: src/timeline2/model/timelinefunctions.cpp:3172
 #, fuzzy, kde-format
 #| msgid "Delete files"
 msgid "Delete clips on track"
 msgstr "Trinti failus"
 
-#: src/timeline2/model/timelinefunctions.cpp:3182
+#: src/timeline2/model/timelinefunctions.cpp:3193
 #, fuzzy, kde-format
 #| msgid "Timeline"
 msgid "No clips found in timeline"
 msgstr "Laiko juosta"
 
-#: src/timeline2/model/timelinefunctions.cpp:3211
+#: src/timeline2/model/timelinefunctions.cpp:3222
 #, fuzzy, kde-format
 #| msgid "Timeline"
 msgid "No gaps found in timeline"
 msgstr "Laiko juosta"
 
-#: src/timeline2/model/timelinefunctions.cpp:3220
-#: src/timeline2/model/timelinefunctions.cpp:3255
+#: src/timeline2/model/timelinefunctions.cpp:3231
+#: src/timeline2/model/timelinefunctions.cpp:3266
 #, kde-format
 msgid "Gap"
 msgstr ""
 
-#: src/timeline2/model/timelinefunctions.cpp:3248
+#: src/timeline2/model/timelinefunctions.cpp:3259
 #, fuzzy, kde-format
 #| msgid "Cannot write to file %1"
 msgid "No gaps found on selected track"
@@ -38470,7 +38470,7 @@ msgid "Could not duplicate clip"
 msgstr "Garso iškarpa"
 
 #: src/timeline2/view/timelinecontroller.cpp:1055
-#: src/timeline2/view/timelinecontroller.cpp:5919
+#: src/timeline2/view/timelinecontroller.cpp:5921
 #, fuzzy, kde-format
 #| msgid "Insert mode"
 msgid "Could not insert track"
@@ -38569,7 +38569,7 @@ msgid "Cannot change speed of item(s)"
 msgstr "Negaliu sukurti laikinos bylos!"
 
 #: src/timeline2/view/timelinecontroller.cpp:3539
-#: src/timeline2/view/timelinecontroller.cpp:6184
+#: src/timeline2/view/timelinecontroller.cpp:6186
 #, kde-format
 msgid "Please activate a track for this operation by clicking on its label"
 msgstr ""
@@ -38737,37 +38737,37 @@ msgstr "Keisti dydį"
 msgid "Move item"
 msgstr "Gairės perkėlimas"
 
-#: src/timeline2/view/timelinecontroller.cpp:5605
+#: src/timeline2/view/timelinecontroller.cpp:5607
 #, kde-format
 msgid "Impossible to capture on a locked track"
 msgstr ""
 
-#: src/timeline2/view/timelinecontroller.cpp:5616
+#: src/timeline2/view/timelinecontroller.cpp:5618
 #, kde-format
 msgid ""
 "Impossible to capture here: the capture could override clips. Please remove "
 "clips after the current position or choose a different track"
 msgstr ""
 
-#: src/timeline2/view/timelinecontroller.cpp:5710
+#: src/timeline2/view/timelinecontroller.cpp:5712
 #, fuzzy, kde-format
 #| msgid "Extract to"
 msgid "Record audio"
 msgstr "Išskleisti į"
 
-#: src/timeline2/view/timelinecontroller.cpp:5859
+#: src/timeline2/view/timelinecontroller.cpp:5861
 #, fuzzy, kde-format
 #| msgid "Move guide"
 msgid "Expand clip"
 msgstr "Gairės perkėlimas"
 
-#: src/timeline2/view/timelinecontroller.cpp:5862
+#: src/timeline2/view/timelinecontroller.cpp:5864
 #, fuzzy, kde-format
 #| msgid "Audio clip"
 msgid "Could not expand clip"
 msgstr "Garso iškarpa"
 
-#: src/timeline2/view/timelinecontroller.cpp:5917
+#: src/timeline2/view/timelinecontroller.cpp:5919
 #, kde-format
 msgid "Insert Track"
 msgid_plural "Insert Tracks"
@@ -38776,24 +38776,24 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: src/timeline2/view/timelinecontroller.cpp:5985
+#: src/timeline2/view/timelinecontroller.cpp:5987
 #, fuzzy, kde-format
 #| msgid "Add to project"
 msgid "No subtitles in current project. Export not possible."
 msgstr "Pridėti į projektą"
 
-#: src/timeline2/view/timelinecontroller.cpp:5996
+#: src/timeline2/view/timelinecontroller.cpp:5998
 #, fuzzy, kde-format
 #| msgid "Add guide"
 msgid "Export subtitle file"
 msgstr "Pridėti gairę"
 
-#: src/timeline2/view/timelinecontroller.cpp:5997
+#: src/timeline2/view/timelinecontroller.cpp:5999
 #, kde-format
 msgid "Sub Station Alpha v4.00+ File (*.ass);;SubRip Subtitle File (*.srt)"
 msgstr ""
 
-#: src/timeline2/view/timelinecontroller.cpp:6011
+#: src/timeline2/view/timelinecontroller.cpp:6013
 #, kde-format
 msgid ""
 "The current subtitle track contains multiple layers, meaning that if "
@@ -38802,59 +38802,59 @@ msgid ""
 "of some subtitles in the exported file. Do you wish to continue?"
 msgstr ""
 
-#: src/timeline2/view/timelinecontroller.cpp:6016
+#: src/timeline2/view/timelinecontroller.cpp:6018
 #, fuzzy, kde-format
 #| msgid "Scanning"
 msgid "Warning"
 msgstr "Skenuojama"
 
-#: src/timeline2/view/timelinecontroller.cpp:6054
+#: src/timeline2/view/timelinecontroller.cpp:6056
 #, kde-format
 msgid ""
 "The avfilter.subtitles filter is required, but was not found. The subtitles "
 "feature will probably not work as expected."
 msgstr ""
 
-#: src/timeline2/view/timelinecontroller.cpp:6071
+#: src/timeline2/view/timelinecontroller.cpp:6073
 #, fuzzy, kde-format
 #| msgid "Audio track"
 msgid "Show subtitle track"
 msgstr "Garso takelis"
 
-#: src/timeline2/view/timelinecontroller.cpp:6071
+#: src/timeline2/view/timelinecontroller.cpp:6073
 #, fuzzy, kde-format
 #| msgid "Delete guide"
 msgid "Hide subtitle track"
 msgstr "Gairės pašalinimas"
 
-#: src/timeline2/view/timelinecontroller.cpp:6094
+#: src/timeline2/view/timelinecontroller.cpp:6096
 #, fuzzy, kde-format
 #| msgid "Track"
 msgid "Unlock subtitle track"
 msgstr "Takelis"
 
-#: src/timeline2/view/timelinecontroller.cpp:6094
+#: src/timeline2/view/timelinecontroller.cpp:6096
 #, fuzzy, kde-format
 #| msgid "untitled"
 msgid "Lock subtitle track"
 msgstr "nepavadintas"
 
-#: src/timeline2/view/timelinecontroller.cpp:6261
-#: src/timeline2/view/timelinecontroller.cpp:6270
+#: src/timeline2/view/timelinecontroller.cpp:6263
+#: src/timeline2/view/timelinecontroller.cpp:6272
 #, fuzzy, kde-format
 #| msgid "untitled"
 msgctxt "@item:inlistbox name for subtitle track"
 msgid "Subtitles"
 msgstr "nepavadintas"
 
-#: src/timeline2/view/timelinecontroller.cpp:6272
+#: src/timeline2/view/timelinecontroller.cpp:6274
 #, fuzzy, kde-format
 #| msgid "untitled"
 msgctxt "@item:inlistbox"
 msgid "Manage Subtitles"
 msgstr "nepavadintas"
 
-#: src/timeline2/view/timelinecontroller.cpp:6503
+#: src/timeline2/view/timelinecontroller.cpp:6505
 #, kde-format
 msgid "No range guide found at position"
 msgstr ""

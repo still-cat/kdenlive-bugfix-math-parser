@@ -265,6 +265,9 @@ void SubtitleModel::importSubtitle(const QString &filePath, int offset, bool ext
                     timeLine += line;
                     srtTime = timeLine.split(separator);
                     if (srtTime.count() > endIndex) {
+                        // Lines before the timing are a cue identifier (optional in vtt), not part of the text
+                        comment.clear();
+                        r = 0;
                         start = srtTime.at(0);
                         startPos = SubtitleEvent::stringtoTime(start, pCore->getCurrentFps(), transformMult);
                         end = srtTime.at(endIndex);
@@ -456,7 +459,9 @@ bool SubtitleModel::addSubtitle(std::pair<int, GenTime> start, const SubtitleEve
     }
     int id = TimelineModel::getNextId();
     Fun local_redo = [this, id, start, event, updateFilter]() {
-        addSubtitle(id, start, event, false, updateFilter);
+        if (!addSubtitle(id, start, event, false, updateFilter)) {
+            return false;
+        }
         QPair<int, int> range = {start.second.frames(pCore->getCurrentFps()), event.endTime().frames(pCore->getCurrentFps())};
         pCore->invalidateRange(range);
         pCore->refreshProjectRange(range);
@@ -469,7 +474,10 @@ bool SubtitleModel::addSubtitle(std::pair<int, GenTime> start, const SubtitleEve
         pCore->refreshProjectRange(range);
         return true;
     };
-    local_redo();
+    if (!local_redo()) {
+        // For example if there is already a subtitle at this position
+        return false;
+    }
     UPDATE_UNDO_REDO(local_redo, local_undo, undo, redo);
     return true;
 }
@@ -1210,32 +1218,36 @@ void SubtitleModel::subtitleFileFromZone(int in, int out, const QString &outFile
     QJsonArray list;
     double fps = pCore->getCurrentFps();
     GenTime zoneIn(in, fps);
-    GenTime zoneOut(out, fps);
+    // out is the last frame of the zone, so the zone ends at the next frame
+    GenTime zoneOut(out + 1, fps);
     for (const auto &subtitle : m_subtitleList) {
         int layer = subtitle.first.first;
         GenTime inTime = subtitle.first.second;
         GenTime outTime = subtitle.second.endTime();
-        if (outTime < zoneIn) {
+        if (outTime <= zoneIn) {
             // Outside zone
             continue;
         }
-        if (zoneOut > GenTime() && inTime > zoneOut) {
+        if (out > 0 && inTime >= zoneOut) {
             // Outside zone
             continue;
         }
         if (inTime < zoneIn) {
             inTime = zoneIn;
         }
-        if (zoneOut > GenTime() && outTime > zoneOut) {
+        if (out > 0 && outTime > zoneOut) {
             outTime = zoneOut;
         }
         inTime -= zoneIn;
         outTime -= zoneIn;
+        // The end time written in the file is the one of the event, use the end in the zone
+        SubtitleEvent event = subtitle.second;
+        event.setEndTime(outTime);
 
         QJsonObject currentSubtitle;
         currentSubtitle.insert(QLatin1String("layer"), QJsonValue(layer));
         currentSubtitle.insert(QLatin1String("startPos"), QJsonValue(inTime.seconds()));
-        currentSubtitle.insert(QLatin1String("dialogue"), QJsonValue(subtitle.second.toString(layer, inTime)));
+        currentSubtitle.insert(QLatin1String("dialogue"), QJsonValue(event.toString(layer, inTime)));
         list.push_back(currentSubtitle);
     }
     saveSubtitleData(list, outFile);

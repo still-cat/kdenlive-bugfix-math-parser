@@ -5311,7 +5311,7 @@ void TimelineController::slotMultitrackView(bool enable, bool refresh)
 
 void TimelineController::updateMultiTrack()
 {
-    QStringList trackNames = TimelineFunctions::enableMultitrackView(m_model, true, true);
+    QStringList trackNames = TimelineFunctions::enableMultitrackView(m_model, true, true, m_multitrackMonitorSize);
     pCore->monitorManager()->projectMonitor()->slotShowEffectScene(SceneType::MonitorSplitTrack, false, QVariant(trackNames));
 }
 
@@ -5593,13 +5593,15 @@ void TimelineController::switchRecording(int trackId, bool record)
     if (trackId == -1) {
         trackId = pCore->mixer()->recordTrack();
     }
-    if (record && pCore->isMediaCapturing()) {
+    // While recording or showing the countdown, the record action stops or cancels
+    if (record && (pCore->isMediaCapturing() || pCore->captureShowsCountDown())) {
         record = false;
     }
     if (record) {
         qDebug() << "start recording" << trackId;
         if (!m_model->isTrack(trackId)) {
             qDebug() << "ERROR: Starting to capture on invalid track " << trackId;
+            return;
         }
         if (m_model->getTrackById_const(trackId)->isLocked()) {
             pCore->displayMessage(i18n("Impossible to capture on a locked track"), ErrorMessage, 500);
